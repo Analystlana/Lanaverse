@@ -1,0 +1,14 @@
+{
+  "name": "Lanaverse",
+  "short_name": "Lanaverse",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#D9DDE2",
+  "theme_color": "#303A70",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

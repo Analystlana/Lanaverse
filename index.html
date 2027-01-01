@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lanaverse</title>
+<meta name="theme-color" content="#303A70">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+*{box-sizing:border-box}
+:root{--indigo:#303A70;--lav:#9B8FC4;--pink:#D8A7A7;--smoke:#D9DDE2}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;transition:background .3s,color .3s}
+body.light{background:var(--smoke);color:var(--indigo);--card:#fff;--muted:#596087;--line:rgba(48,58,112,.16)}
+body.dark{background:var(--indigo);color:#EEF1F7;--card:rgba(255,255,255,.08);--muted:#c9cde0;--line:rgba(255,255,255,.16)}
+.app{display:flex;min-height:100vh}
+aside{width:220px;flex-shrink:0;position:sticky;top:0;height:100vh;overflow:auto;padding:22px 14px;background:var(--indigo);color:var(--smoke)}
+body.dark aside{background:#252E5C}
+.brand{font-size:22px;font-weight:700;margin:4px 8px 18px;letter-spacing:.5px}
+nav{display:flex;flex-direction:column;gap:6px}
+.navbtn{background:transparent;border:0;color:inherit;text-align:start;padding:10px 12px;border-radius:12px;cursor:pointer;font:inherit;font-size:15px}
+.navbtn:hover{background:rgba(255,255,255,.08)}
+.navbtn.on{background:var(--lav);color:#fff}
+main{flex:1;min-width:0;padding:24px;max-width:960px}
+h1{margin:0 0 6px;font-size:26px}h2{font-size:24px;margin:0 0 14px}h3{margin:0 0 10px;font-size:17px}
+.card{background:var(--card);border-radius:20px;padding:18px;margin-bottom:16px;border:1px solid var(--line)}
+.hero{background:linear-gradient(135deg,var(--indigo),var(--lav));color:#fff;border:0}
+.hero .sub{opacity:.9}
+.note{font-size:13px;color:var(--muted);margin:-4px 4px 12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.btn{background:var(--lav);color:#fff;border:0;border-radius:12px;padding:9px 16px;cursor:pointer;font:inherit}
+.btn.ghost{background:transparent;color:inherit;border:1px solid var(--line)}
+.btn.danger{background:var(--pink);color:var(--indigo)}
+.btn.small{padding:4px 10px;font-size:13px}
+input,select{font:inherit;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:inherit;min-width:0}
+input[type=checkbox]{accent-color:var(--lav);width:18px;height:18px;padding:0}
+.addform{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.addform input[name=text]{flex:1;min-width:180px}
+.addform input[name=tot]{width:150px}
+.set{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;flex-wrap:wrap}
+.ordrow{display:flex;justify-content:space-between;align-items:center;padding:6px 0;gap:8px}
+.item{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px dashed var(--line)}
+.item span{flex:1}
+.item.done span{text-decoration:line-through;opacity:.55}
+.tag{font-size:11px;font-style:normal;background:var(--pink);color:var(--indigo);border-radius:8px;padding:2px 7px;flex:none}
+.x{background:none;border:0;color:inherit;opacity:.5;cursor:pointer;font-size:16px;flex:none}
+.x:hover{opacity:1}
+.empty{color:var(--muted)}
+.small{font-size:13px;color:var(--muted)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.bar{height:10px;border-radius:10px;background:var(--line);overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--lav),var(--pink));border-radius:10px}
+/* شكل كل قسم */
+.s-worship .item{background:rgba(155,143,196,.16);border-radius:30px;border:0;padding:10px 16px;margin-bottom:8px}
+.s-plan .item{border:0;border-inline-start:4px solid var(--pink);padding-inline-start:12px;margin-bottom:4px}
+.s-goals .goal{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.s-health .item{background:var(--card);border:0;border-radius:30px;padding:10px 18px;margin-bottom:8px}
+.s-vision .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.s-vision .item{flex-direction:column;align-items:flex-start;min-height:120px;background:var(--card);border:0;border-radius:4px 22px 4px 22px;transform:rotate(-1.2deg);padding:14px}
+.s-vision .item:nth-child(even){transform:rotate(1deg)}
+.s-study .item{background:var(--card);border:0;border-radius:6px;box-shadow:0 3px 0 var(--line);margin:10px 4px}
+.s-journal .list{background:repeating-linear-gradient(transparent 0 35px,var(--line) 35px 36px);padding:4px 2px}
+.entry{padding:8px 4px 10px}
+.entry p{margin:4px 0 0}
+.s-watch .item{background:var(--card);border:0;border-inline:16px dashed var(--line);border-radius:10px;padding:12px 16px;margin-bottom:8px}
+.s-music .item{border-bottom:2px dotted var(--lav)}
+.s-fashion .item{background:var(--card);border:0;border-inline-start:8px solid var(--pink);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.s-hobbies .list{display:flex;flex-wrap:wrap;gap:10px}
+.s-hobbies .item{border:1px solid var(--lav);border-radius:30px;padding:8px 14px}
+.s-hobbies .item span{flex:none}
+@media(max-width:760px){
+  .app{flex-direction:column}
+  aside{position:sticky;top:0;z-index:5;height:auto;width:100%;padding:10px 12px;overflow:visible}
+  .brand{margin:0 0 8px;font-size:18px}
+  nav{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:4px}
+  .navbtn{white-space:nowrap;padding:8px 12px}
+  main{padding:16px}
+  .grid2{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body class="light">
+<div class="app">
+  <aside>
+    <div class="brand" id="brand">Lanaverse</div>
+    <nav id="nav"></nav>
+  </aside>
+  <main id="main"></main>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const KEY='lanaverse.v1';
+const SECS=[
+ {id:'worship',ar:'عبادة',en:'Worship'},
+ {id:'plan',ar:'مخطط ومهام',en:'Planner'},
+ {id:'goals',ar:'أهداف 2027',en:'Goals 2027'},
+ {id:'health',ar:'صحة',en:'Health'},
+ {id:'vision',ar:'لوحة رؤية',en:'Vision board'},
+ {id:'study',ar:'دراسة',en:'Study'},
+ {id:'journal',ar:'يوميات',en:'Journal'},
+ {id:'watch',ar:'مسلسلات وأفلام',en:'Shows & movies'},
+ {id:'music',ar:'موسيقى',en:'Music'},
+ {id:'fashion',ar:'أزياء',en:'Fashion'},
+ {id:'hobbies',ar:'هوايات',en:'Hobbies'}
+];
+const TX={
+ar:{home:'الرئيسية',settings:'الإعدادات',add:'إضافة',ph:'اكتبي هنا...',ex:'مثال',empty:'ما فيه شي بعد',
+ welcome:'أهلاً فيك في عالمك',of:'من',plus:'+1',minus:'-1',up:'↑',down:'↓',
+ lowNote:'وضع الطاقة المنخفضة مفعّل: الرئيسية تعرض الأساسيات بس',
+ name:'الاسم',lang:'اللغة',theme:'الوضع',light:'فاتح',dark:'داكن',low:'وضع الطاقة المنخفضة',
+ colors:'الألوان',show:'الأقسام الظاهرة',order:'ترتيب الأقسام',backup:'حفظ نسخة احتياطية',restore:'استعادة',
+ restored:'تمت الاستعادة بنجاح',badFile:'هذا الملف ما هو نسخة صحيحة من Lanaverse',
+ clearEx:'امسح الأمثلة',reset:'ابدأ من الصفر',confirmEx:'بتنمسح الأمثلة بس. أكيدة؟',
+ confirmReset:'بتنمسح كل بياناتك. أكيدة؟',journalPh:'سطر عن يومك...',goalPh:'الهدف كرقم (اختياري)'},
+en:{home:'Home',settings:'Settings',add:'Add',ph:'Write here...',ex:'Example',empty:'Nothing yet',
+ welcome:'Welcome to your world',of:'of',plus:'+1',minus:'-1',up:'↑',down:'↓',
+ lowNote:'Low energy mode is on: home shows the basics only',
+ name:'Name',lang:'Language',theme:'Theme',light:'Light',dark:'Dark',low:'Low energy mode',
+ colors:'Colors',show:'Visible sections',order:'Section order',backup:'Back up',restore:'Restore',
+ restored:'Restored successfully',badFile:'This is not a valid Lanaverse backup',
+ clearEx:'Clear examples',reset:'Start from scratch',confirmEx:'Examples will be deleted. Sure?',
+ confirmReset:'All your data will be deleted. Sure?',journalPh:'One line about your day...',goalPh:'Target number (optional)'}
+};
+
+function t(k){return (TX[S.lang]||TX.ar)[k]||k}
+function secName(id){const s=SECS.find(x=>x.id===id);return S.lang==='en'?s.en:s.ar}
+function uid(){return Math.random().toString(36).slice(2,10)+Date.now().toString(36)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function today(){return new Date().toLocaleDateString(S.lang==='en'?'en-GB':'ar-SA')}
+function pct(g){return g.tot?Math.min(100,Math.round(g.cur/g.tot*100)):0}
+function exTag(i){return i.ex?`<em class="tag">${t('ex')}</em>`:''}
+function emptyData(){const d={};SECS.forEach(s=>d[s.id]=[]);return d}
+
+function seedData(){
+  const d=emptyData();
+  const ex=(text,x={})=>Object.assign({id:uid(),text,done:false,ex:true},x);
+  d.worship=[ex('ورد الصباح'),ex('أذكار المساء')];
+  d.plan=[ex('مراجعة محاضرة GIS'),ex('كتابة فكرة المقال'),ex('الرد على رسائل الدراسة')];
+  d.goals=[
+    ex('اجمعي 1000 ريال من المكافأة',{cur:250,tot:1000}),
+    ex('ختم القرآن في رمضان',{cur:0,tot:30,q:true}),
+    ex('دخول نظم المعلومات الجغرافية (GIS)',{cur:2,tot:8})
+  ];
+  d.health=[ex('مشي 20 دقيقة'),ex('شرب ماء قبل القهوة')];
+  d.vision=[ex('مكان تبغين تزورينه'),ex('فكرة مشروع تحلمين فيه')];
+  d.study=[ex('مراجعة الفصل الثالث')];
+  d.journal=[{id:uid(),text:'يوم هادي ومطر خفيف',date:today(),ex:true}];
+  d.watch=[ex('My Demon'),ex('Welcome to Samdal-ri'),ex('One Tree Hill'),ex('The Blacklist'),ex('The Mentalist'),ex('How to Lose a Guy in 10 Days')];
+  d.music=[ex('أغنية الأسبوع')];
+  d.fashion=[ex('فكرة إطلالة لهذا الأسبوع')];
+  d.hobbies=[ex('تجربة وصفة جديدة'),ex('كتاب للمتعة')];
+  return d;
+}
+function fresh(){
+  return {name:'Lanaverse',lang:'ar',theme:'light',
+    colors:{indigo:'#303A70',lav:'#9B8FC4',pink:'#D8A7A7',smoke:'#D9DDE2'},
+    order:SECS.map(s=>s.id),hidden:[],lowEnergy:true,data:seedData()};
+}
+function load(){
+  try{
+    const raw=localStorage.getItem(KEY);
+    if(raw){const o=JSON.parse(raw);return Object.assign(fresh(),o,{data:Object.assign(emptyData(),o.data||{})})}
+  }catch(e){}
+  return fresh();
+}
+function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+
+let S=load(), view='home';
+
+/* ---------- العرض ---------- */
+function render(){
+  document.body.className=S.theme;
+  document.documentElement.lang=S.lang;
+  document.documentElement.dir=S.lang==='en'?'ltr':'rtl';
+  const st=document.documentElement.style;
+  for(const k in S.colors) st.setProperty('--'+k,S.colors[k]);
+  document.title=S.name;
+  $('#brand').textContent=S.name;
+  if(view!=='home'&&view!=='settings'&&S.hidden.includes(view)) view='home';
+  const visible=S.order.filter(id=>!S.hidden.includes(id));
+  const items=[['home',t('home')],...visible.map(id=>[id,secName(id)]),['settings',t('settings')]];
+  $('#nav').innerHTML=items.map(([id,n])=>`<button class="navbtn ${view===id?'on':''}" data-go="${id}">${esc(n)}</button>`).join('');
+  $('#main').innerHTML=view==='home'?homeView():view==='settings'?settingsView():sectionView(view);
+}
+
+function listHTML(id){
+  const items=S.data[id]||[];
+  if(!items.length) return `<div class="list"><p class="empty">${t('empty')}</p></div>`;
+  if(id==='journal') return `<div class="list">${items.slice().reverse().map(e=>
+    `<div class="entry"><small class="small">${esc(e.date||'')}</small> ${exTag(e)}<p>${esc(e.text)}</p>
+     <button class="x" data-del="${e.id}" data-sec="journal">✕</button></div>`).join('')}</div>`;
+  if(id==='goals') return `<div class="list">${items.map(g=>{
+    if(!g.tot) return itemRow(g,id);
+    const p=pct(g);
+    return `<div class="goal">
+      <div class="row"><span>${esc(g.text)} ${exTag(g)}</span><button class="x" data-del="${g.id}" data-sec="goals">✕</button></div>
+      <div class="bar"><i style="width:${p}%"></i></div>
+      <div class="row"><span class="small">${g.cur} ${t('of')} ${g.tot} · ${p}%</span>
+      <span><button class="btn small" data-inc="${g.id}" data-by="1">${t('plus')}</button>
+      <button class="btn ghost small" data-inc="${g.id}" data-by="-1">${t('minus')}</button></span></div>
+    </div>`;}).join('')}</div>`;
+  return `<div class="list">${items.map(i=>itemRow(i,id)).join('')}</div>`;
+}
+function itemRow(i,id){
+  return `<div class="item ${i.done?'done':''}">
+    <input type="checkbox" data-toggle="${i.id}" data-sec="${id}" ${i.done?'checked':''}>
+    <span>${esc(i.text)}</span>${exTag(i)}
+    <button class="x" data-del="${i.id}" data-sec="${id}">✕</button></div>`;
+}
+function blockHTML(id){return `<div class="card s-${id}"><h3>${secName(id)}</h3>${listHTML(id)}</div>`}
+
+function homeView(){
+  const q=S.data.goals.find(g=>g.q&&g.tot);
+  let h=`<div class="card hero"><h1>${t('welcome')}</h1><div class="sub">${esc(S.name)} · ${today()}</div></div>`;
+  if(S.lowEnergy) h+=`<p class="note">${t('lowNote')}</p>`;
+  if(q){
+    const p=pct(q);
+    h+=`<div class="card"><div class="row"><strong>${esc(q.text)}</strong><span>${q.cur} ${t('of')} ${q.tot}</span></div>
+      <div class="bar"><i style="width:${p}%"></i></div>
+      <div class="row"><span class="small">${p}%</span><button class="btn small" data-inc="${q.id}" data-by="1">${t('plus')}</button></div></div>`;
+  }
+  h+=`<div class="grid2">${blockHTML('worship')}${blockHTML('plan')}</div>`;
+  if(!S.lowEnergy) h+=blockHTML('goals');
+  const last=S.data.journal.slice(-1)[0];
+  h+=`<div class="card s-journal"><h3>${secName('journal')}</h3>
+    ${last?`<p>${esc(last.text)}</p><small class="small">${esc(last.date||'')}</small>`:`<p class="empty">${t('empty')}</p>`}
+    <form class="addform" data-form="journal" style="margin-top:12px">
+      <input name="text" placeholder="${t('journalPh')}" required><button class="btn">${t('add')}</button>
+    </form></div>`;
+  return h;
+}
+
+function sectionView(id){
+  const extra=id==='goals'?`<input name="tot" type="number" min="1" placeholder="${t('goalPh')}">`:'';
+  const ph=id==='journal'?t('journalPh'):t('ph');
+  return `<div class="s-${id}"><h2>${secName(id)}</h2>
+    <form class="addform" data-form="${id}"><input name="text" placeholder="${ph}" required>${extra}<button class="btn">${t('add')}</button></form>
+    ${listHTML(id)}</div>`;
+}
+
+function settingsView(){
+  const col=(k,l)=>`<label class="set"><span>${l}</span><input type="color" data-color="${k}" value="${S.colors[k]}"></label>`;
+  return `<h2>${t('settings')}</h2>
+  <div class="card">
+    <label class="set"><span>${t('name')}</span><input type="text" data-set="name" value="${esc(S.name)}"></label>
+    <label class="set"><span>${t('lang')}</span><select data-set="lang">
+      <option value="ar" ${S.lang==='ar'?'selected':''}>العربية</option>
+      <option value="en" ${S.lang==='en'?'selected':''}>English</option></select></label>
+    <label class="set"><span>${t('theme')}</span><select data-set="theme">
+      <option value="light" ${S.theme==='light'?'selected':''}>${t('light')}</option>
+      <option value="dark" ${S.theme==='dark'?'selected':''}>${t('dark')}</option></select></label>
+    <label class="set"><span>${t('low')}</span><input type="checkbox" data-set="low" ${S.lowEnergy?'checked':''}></label>
+  </div>
+  <div class="card"><h3>${t('colors')}</h3>
+    ${col('indigo','Indigo')}${col('lav','Lavender')}${col('pink','Dusty Pink')}${col('smoke','Smoky Gray')}</div>
+  <div class="card"><h3>${t('show')} · ${t('order')}</h3>
+    ${S.order.map(id=>`<div class="ordrow"><label><input type="checkbox" data-vis="${id}" ${S.hidden.includes(id)?'':'checked'}> ${secName(id)}</label>
+      <span><button class="btn ghost small" data-move="${id}" data-dir="-1">${t('up')}</button>
+      <button class="btn ghost small" data-move="${id}" data-dir="1">${t('down')}</button></span></div>`).join('')}</div>
+  <div class="card"><div class="row">
+    <button class="btn" data-act="backup">${t('backup')}</button>
+    <label class="btn ghost">${t('restore')}<input type="file" accept="application/json,.json" data-restore hidden></label>
+  </div></div>
+  <div class="card"><div class="row">
+    <button class="btn ghost" data-act="clearEx">${t('clearEx')}</button>
+    <button class="btn danger" data-act="reset">${t('reset')}</button>
+  </div></div>`;
+}
+
+/* ---------- الأحداث ---------- */
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-go],[data-del],[data-inc],[data-act],[data-move]');
+  if(!el) return;
+  if(el.dataset.go){view=el.dataset.go;window.scrollTo(0,0);render();return}
+  if(el.dataset.del){const sec=el.dataset.sec;S.data[sec]=S.data[sec].filter(i=>i.id!==el.dataset.del)}
+  else if(el.dataset.inc){
+    const g=S.data.goals.find(x=>x.id===el.dataset.inc);
+    if(g) g.cur=Math.max(0,Math.min(g.tot,(g.cur||0)+Number(el.dataset.by)));
+  }
+  else if(el.dataset.move){
+    const i=S.order.indexOf(el.dataset.move), j=i+Number(el.dataset.dir);
+    if(j>=0&&j<S.order.length) [S.order[i],S.order[j]]=[S.order[j],S.order[i]];
+  }
+  else if(el.dataset.act==='backup'){backup();return}
+  else if(el.dataset.act==='clearEx'){
+    if(confirm(t('confirmEx'))) for(const k in S.data) S.data[k]=S.data[k].filter(i=>!i.ex);
+  }
+  else if(el.dataset.act==='reset'){
+    if(confirm(t('confirmReset'))) for(const k in S.data) S.data[k]=[];
+  }
+  save();render();
+});
+
+document.addEventListener('change',e=>{
+  const el=e.target;
+  if(el.dataset.toggle){
+    const it=S.data[el.dataset.sec].find(i=>i.id===el.dataset.toggle);
+    if(it) it.done=el.checked;
+  }
+  else if(el.dataset.set){
+    const k=el.dataset.set;
+    if(k==='low') S.lowEnergy=el.checked;
+    else if(k==='name') S.name=el.value.trim()||'Lanaverse';
+    else S[k]=el.value;
+  }
+  else if(el.dataset.color){S.colors[el.dataset.color]=el.value}
+  else if(el.dataset.vis){
+    const id=el.dataset.vis;
+    S.hidden=S.hidden.filter(x=>x!==id);
+    if(!el.checked) S.hidden.push(id);
+  }
+  else if(el.hasAttribute('data-restore')){restore(el.files[0]);return}
+  else return;
+  save();render();
+});
+
+document.addEventListener('submit',e=>{
+  e.preventDefault();
+  const f=e.target, id=f.dataset.form;
+  if(!id) return;
+  const fd=new FormData(f);
+  const text=String(fd.get('text')||'').trim();
+  if(!text) return;
+  const item={id:uid(),text,done:false};
+  if(id==='journal'){item.date=today()}
+  else if(id==='goals'){
+    const tot=parseInt(fd.get('tot'),10);
+    if(tot>0){item.cur=0;item.tot=tot}
+  }
+  S.data[id].push(item);
+  save();render();
+});
+
+/* ---------- نسخة احتياطية واستعادة ---------- */
+function backup(){
+  const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='lanaverse-backup-'+new Date().toISOString().slice(0,10)+'.json';
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function restore(file){
+  if(!file) return;
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const o=JSON.parse(r.result);
+      if(!o||!o.data) throw new Error('bad');
+      S=Object.assign(fresh(),o,{data:Object.assign(emptyData(),o.data)});
+      save();view='home';render();
+      alert(t('restored'));
+    }catch(err){alert(t('badFile'))}
+  };
+  r.readAsText(file);
+}
+
+/* ---------- التشغيل ---------- */
+save();
+render();
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+
+<script>
+(function(){
+  try{
+    const c=document.createElement('canvas');
+    c.width=c.height=180;
+    const x=c.getContext('2d');
+    x.fillStyle='#303A70';x.fillRect(0,0,180,180);
+    x.fillStyle='#9B8FC4';x.beginPath();x.arc(90,90,53,0,Math.PI*2);x.fill();
+    x.fillStyle='#D8A7A7';x.beginPath();x.arc(120,65,18,0,Math.PI*2);x.fill();
+    x.strokeStyle='#D9DDE2';x.lineWidth=9;x.lineCap='round';
+    x.beginPath();x.moveTo(60,105);x.quadraticCurveTo(90,134,120,105);x.stroke();
+    const link=document.querySelector('link[rel="apple-touch-icon"]');
+    if(link) link.href=c.toDataURL('image/png');
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
