@@ -128,7 +128,7 @@ function t(k){return (TX[S.lang]||TX.ar)[k]||k}
 function secName(id){const s=SECS.find(x=>x.id===id);return S.lang==='en'?s.en:s.ar}
 function uid(){return Math.random().toString(36).slice(2,10)+Date.now().toString(36)}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function today(){return new Date().toLocaleDateString(S.lang==='en'?'en-GB':'ar-SA')}
+function today(){return new Date().toLocaleDateString(document.documentElement.lang==='en'?'en-GB':'ar-SA')}
 function pct(g){return g.tot?Math.min(100,Math.round(g.cur/g.tot*100)):0}
 function exTag(i){return i.ex?`<em class="tag">${t('ex')}</em>`:''}
 function emptyData(){const d={};SECS.forEach(s=>d[s.id]=[]);return d}
